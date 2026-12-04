@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="簡單、專注的蕃茄鐘，幫助你把時間留給重要的事。">
+  <title>番茄時間 — 專注當下</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="season-decoration" id="season-decoration" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="番茄時間首頁"><span class="brand-mark" aria-hidden="true">✳</span><span>番茄時間</span></a>
+      <p class="top-note">留一點時間，給真正重要的事。</p>
+      <button class="icon-button" id="settings-open" aria-label="開啟設定" title="設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.3 1.5h-2.4l-.4-1.5a7.8 7.8 0 0 1-1.6-.1l-1 1.2-2.1-1.2.5-1.5a7.8 7.8 0 0 1-.9-1.5l-1.5-.3v-2.4l1.5-.4a7.8 7.8 0 0 1 .1-1.6l-1.2-1 1.2-2.1 1.5.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.4l.4 1.5a7.8 7.8 0 0 1 1.6.1l1-1.2 2.1 1.2-.5 1.5a7.8 7.8 0 0 1 .9 1.5l1.5.3v2.4l-1.5.4a7.8 7.8 0 0 1-.1 1.6Z"/></svg>
+      </button>
+    </header>
+
+    <section class="workspace" aria-label="蕃茄鐘">
+      <div class="timer-card">
+        <div class="card-heading">
+          <div><span class="eyebrow">YOUR FOCUS SESSION</span><h1>專注，從現在開始。</h1></div>
+          <div class="session-count" aria-label="今日完成的專注次數"><span class="tomato" aria-hidden="true">●</span><span id="session-count">0</span><span class="session-unit">/ 4</span></div>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="計時模式">
+          <button class="mode-tab active" role="tab" aria-selected="true" data-mode="focus">專注</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="short">短休息</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="long">長休息</button>
+        </div>
+
+        <div class="clock-area" id="clock-area" data-mode="focus">
+          <div class="clock-water" aria-hidden="true">
+            <span class="clock-fill"></span>
+            <span class="clock-particle"></span>
+            <span class="clock-ripple"></span>
+            <span class="clock-glint"></span>
+          </div>
+          <svg class="progress-ring" viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="ring-track" cx="150" cy="150" r="137" />
+            <circle class="ring-progress" id="ring-progress" cx="150" cy="150" r="137" />
+          </svg>
+          <div class="clock-face">
+            <span class="clock-caption" id="clock-caption">專注時間</span>
+            <time id="time-display" aria-live="off">25:00</time>
+            <span class="clock-hint" id="clock-hint">一段專注，完成一件重要的事。</span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="text-button" id="reset-button" aria-label="重設計時器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2.2 6.2M3.5 4.5V11h6.5"/></svg>重設</button>
+          <button class="start-button" id="start-button"><span class="play-icon" aria-hidden="true">▶</span><span>開始專注</span></button>
+          <button class="text-button" id="skip-button" aria-label="跳過此階段">跳過<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l11-7L5 5Zm12 0v14"/></svg></button>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="task-card">
+          <div class="section-title"><div><span class="eyebrow">ONE THING AT A TIME</span><h2>此刻要完成</h2></div><span class="title-spark" aria-hidden="true">✳</span></div>
+          <form id="task-form" class="task-form"><label class="sr-only" for="task-input">新增一項任務</label><input id="task-input" maxlength="80" placeholder="寫下你要專注的事…" autocomplete="off"><button type="submit" aria-label="新增任務">＋</button></form>
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+          <p class="empty-note" id="empty-note">先把腦中的事寫下來，讓專注更簡單。</p>
+          <div class="task-footer"><span id="task-progress">0 項完成</span><button class="clear-button" id="clear-completed" type="button">清除已完成</button></div>
+        </section>
+        <section class="quote-card"><span class="quote-mark" aria-hidden="true">“</span><p>你不必看見整段樓梯，<br>只要踏出第一步。</p><span class="quote-credit">— 馬丁・路德・金恩</span><div class="quote-line"></div><span class="today-label">TODAY'S REMINDER</span></section>
+      </aside>
+    </section>
+    <footer class="footer"><span>慢慢來，也是在前進。</span><span class="footer-dot">✳</span><span>專注一小段，累積大改變。</span></footer>
+  </main>
+
+  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-top"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="settings-title">設定</h2></div><button class="icon-button close-button" aria-label="關閉設定">×</button></form>
+    <div class="settings-fields">
+      <label>專注時間 <span><input type="number" id="focus-setting" min="1" max="90"> 分鐘</span></label>
+      <label>短休息 <span><input type="number" id="short-setting" min="1" max="30"> 分鐘</span></label>
+      <label>長休息 <span><input type="number" id="long-setting" min="1" max="60"> 分鐘</span></label>
+      <label for="effect-setting">注入效果
+        <select id="effect-setting">
+          <option value="water">水滴</option>
+          <option value="crystal">水晶塊</option>
+        </select>
+      </label>
+      <label for="background-setting">背景圖案
+        <select id="background-setting">
+          <option value="default">原始背景</option>
+          <option value="dots">圓點</option>
+          <option value="grid">方格</option>
+          <option value="stripes">斜紋</option>
+        </select>
+      </label>
+      <label for="season-setting">四季裝飾
+        <select id="season-setting">
+          <option value="none">無裝飾</option>
+          <option value="spring">春・花朵</option>
+          <option value="summer">夏・陽光與冰淇淋</option>
+          <option value="autumn">秋・楓葉</option>
+          <option value="winter">冬・雪花</option>
+        </select>
+      </label>
+      <label class="sound-setting">階段結束時播放提示音 <input type="checkbox" id="sound-setting" checked><span class="toggle"></span></label>
+    </div>
+    <form method="dialog"><button class="save-button" id="save-settings">儲存設定</button></form>
+  </dialog>
+</body>
+</html>
